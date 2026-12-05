@@ -8,7 +8,6 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/animes")
-@ControllerAdvice
 public class AnimeController
 {
 
@@ -19,7 +18,7 @@ public class AnimeController
     }
 
     @GetMapping
-    public List<String> listarAmines()
+    public List<String> listarAnimes()
     {
         return animeService.listarTodosAnimes();
     }
