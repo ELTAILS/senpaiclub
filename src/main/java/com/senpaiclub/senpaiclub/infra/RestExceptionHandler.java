@@ -14,21 +14,21 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler
     @ExceptionHandler(AnimeNotFoundException.class)
     private ResponseEntity<RestErrorMessage> AnimeNotFoundException(AnimeNotFoundException exception)
     {
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND, exception.getMessage());
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(UsuarioNotFoundException.class)
     private ResponseEntity<RestErrorMessage> UsuarioNotFoundException(UsuarioNotFoundException exception)
     {
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND, exception.getMessage());
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(RuntimeException.class)
-    private ResponseEntity<RestErrorMessage> eventRuntimeException(RuntimeException exception)
+    private ResponseEntity<RestErrorMessage> eventRuntimeException()
     {
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno");
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Erro interno");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(threatResponse);
     }
 }

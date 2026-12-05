@@ -1,22 +1,12 @@
 package com.senpaiclub.senpaiclub.infra;
 
-import org.springframework.http.HttpStatus;
-
 public class RestErrorMessage {
-    private HttpStatus status;
     private String message;
+    private int status;
 
-    public RestErrorMessage(HttpStatus status, String message) {
+    public RestErrorMessage(int status, String message) {
         this.status = status;
         this.message = message;
-    }
-
-    public HttpStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(HttpStatus status) {
-        this.status = status;
     }
 
     public String getMessage() {
@@ -25,5 +15,13 @@ public class RestErrorMessage {
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
     }
 }
