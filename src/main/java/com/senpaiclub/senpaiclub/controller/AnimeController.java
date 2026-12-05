@@ -3,6 +3,7 @@ package com.senpaiclub.senpaiclub.controller;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -15,6 +16,12 @@ public class AnimeController
 
     public AnimeController(AnimeService animeService) {
         this.animeService = animeService;
+    }
+
+    @GetMapping
+    public List<String> listarAmines()
+    {
+        return animeService.listarTodosAnimes();
     }
 
     @GetMapping("/{id}")
