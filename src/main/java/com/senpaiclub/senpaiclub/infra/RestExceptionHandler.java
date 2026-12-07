@@ -1,5 +1,6 @@
 package com.senpaiclub.senpaiclub.infra;
 
+import com.senpaiclub.senpaiclub.exceptions.AnimeAlreadyExistsException;
 import com.senpaiclub.senpaiclub.exceptions.AnimeNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.UsuarioNotFoundException;
@@ -33,10 +34,18 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(threatResponse);
     }
 
+    @ExceptionHandler(AnimeAlreadyExistsException.class)
+    private ResponseEntity<RestErrorMessage> AnimeAlreadyExistsException(AnimeAlreadyExistsException exception)
+    {
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
+    }
+
     @ExceptionHandler(MangaNotFoundException.class)
     private ResponseEntity<RestErrorMessage> MangaNotFoundException(MangaNotFoundException exception)
     {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
+
 }
