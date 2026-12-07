@@ -1,6 +1,7 @@
 package com.senpaiclub.senpaiclub.infra;
 
 import com.senpaiclub.senpaiclub.exceptions.AnimeNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.UsuarioNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,5 +31,12 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler
     {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Erro interno");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(threatResponse);
+    }
+
+    @ExceptionHandler(MangaNotFoundException.class)
+    private ResponseEntity<RestErrorMessage> MangaNotFoundException(MangaNotFoundException exception)
+    {
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 }
