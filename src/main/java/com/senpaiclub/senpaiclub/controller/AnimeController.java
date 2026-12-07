@@ -28,4 +28,23 @@ public class AnimeController
     {
         return animeService.buscarTitulo(id);
     }
+
+    @PostMapping("/{id}")
+    public String criarAnime(@PathVariable long id, @RequestBody String titulo)
+    {
+        return animeService.criarAnime(id, titulo);
+    }
+
+    @PutMapping("/{id}")
+    public String atualizarAnime(@PathVariable long id, @RequestBody String titulo)
+    {
+        return animeService.atualizarAnime(id,titulo);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletarAnime(@PathVariable Long id)
+    {
+        return animeService.deletarAnime(id);
+    }
+
 }
