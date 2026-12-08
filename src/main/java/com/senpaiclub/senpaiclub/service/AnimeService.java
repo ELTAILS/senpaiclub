@@ -1,57 +1,53 @@
 package com.senpaiclub.senpaiclub.service;
 
-import com.senpaiclub.senpaiclub.exceptions.AnimeAlreadyExistsException;
 import com.senpaiclub.senpaiclub.exceptions.AnimeNotFoundException;
+import com.senpaiclub.senpaiclub.model.Anime;
+import com.senpaiclub.senpaiclub.repository.AnimeRepository;
 import org.springframework.stereotype.Service;
-import java.util.HashMap;
+
 import java.util.*;
 
 @Service
 public class AnimeService
 {
-    private final Map<Long, String> animes = new HashMap<>(Map.of(
-            1L, "Noragami",
-            2L, "Gachiakuta",
-            3L, "Cyberpunk Edgerunners 2"
-    ));
 
-    public List<String> listarTodosAnimes()
-    {
-        return new ArrayList<>(animes.values());
+    private final AnimeRepository animeRepository;
+
+    public AnimeService(AnimeRepository animeRepository) {
+        this.animeRepository = animeRepository;
     }
 
-    public Optional<String> buscarTitulo(Long id)
+    public List<Anime> listarTodosAnimes()
     {
-        return Optional.ofNullable(animes.get(id)).orElseThrow(AnimeNotFoundException::new).describeConstable();
+        return animeRepository.findAll();
     }
 
-    public String criarAnime(Long id, String titulo)
+    public Anime buscarTitulo(Long id)
     {
-        if(animes.containsKey(id)) throw new AnimeAlreadyExistsException();
-
-        if(titulo == null || titulo.isBlank()) throw new IllegalArgumentException("O titulo do anime está vazio!");
-
-        animes.put(id,titulo);
-
-        return titulo;
+        return animeRepository.findById(id).orElseThrow(AnimeNotFoundException::new);
     }
 
-    public String atualizarAnime(Long id, String titulo)
+    public Anime criarAnime(String titulo)
     {
-        if(!animes.containsKey(id)) throw new AnimeNotFoundException();
-
-        if(titulo == null || titulo.isBlank()) throw new IllegalArgumentException("O titulo do anime está vazio!");
-
-        animes.put(id,titulo);
-
-        return titulo;
+        return animeRepository.save(new Anime(titulo));
     }
 
-    public String deletarAnime(Long id)
+    public Anime atualizarAnime(Long id, String titulo)
     {
-        if(animes.remove(id) == null) throw new AnimeNotFoundException();
+        Anime anime = buscarTitulo(id);
 
-        return "Anime deletado com sucesso";
+        anime.setTitulo(titulo);
+
+        return animeRepository.save(anime);
+
+    }
+
+    public Anime deletarAnime(Long id)
+    {
+        Anime anime = buscarTitulo(id);
+
+        animeRepository.delete(anime);
+        return anime;
     }
 
 }

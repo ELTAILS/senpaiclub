@@ -1,10 +1,11 @@
 package com.senpaiclub.senpaiclub.controller;
 
+import com.senpaiclub.senpaiclub.dto.AnimeRequest;
+import com.senpaiclub.senpaiclub.model.Anime;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/animes")
@@ -18,31 +19,31 @@ public class AnimeController
     }
 
     @GetMapping
-    public List<String> listarAnimes()
+    public List<Anime> listarAnimes()
     {
         return animeService.listarTodosAnimes();
     }
 
     @GetMapping("/{id}")
-    public Optional<String> getAnime(@PathVariable Long id)
+    public Anime getAnime(@PathVariable Long id)
     {
         return animeService.buscarTitulo(id);
     }
 
-    @PostMapping("/{id}")
-    public String criarAnime(@PathVariable long id, @RequestBody String titulo)
+    @PostMapping
+    public Anime criarAnime(@RequestBody AnimeRequest request)
     {
-        return animeService.criarAnime(id, titulo);
+        return animeService.criarAnime(request.titulo());
     }
 
     @PutMapping("/{id}")
-    public String atualizarAnime(@PathVariable long id, @RequestBody String titulo)
+    public Anime atualizarAnime(@PathVariable long id, @RequestBody AnimeRequest request)
     {
-        return animeService.atualizarAnime(id,titulo);
+        return animeService.atualizarAnime(id,request.titulo());
     }
 
     @DeleteMapping("/{id}")
-    public String deletarAnime(@PathVariable Long id)
+    public Anime deletarAnime(@PathVariable Long id)
     {
         return animeService.deletarAnime(id);
     }
