@@ -1,4 +1,8 @@
 package com.senpaiclub.senpaiclub.dto;
 
-public record AnimeRequest(String titulo) {
-}
+import jakarta.validation.constraints.NotBlank;
+
+public record AnimeRequest(
+    @NotBlank(message = "O título não pode estar vazio!")
+    String titulo
+) {}

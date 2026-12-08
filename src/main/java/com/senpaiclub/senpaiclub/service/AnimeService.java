@@ -22,7 +22,7 @@ public class AnimeService
         return animeRepository.findAll();
     }
 
-    public Anime buscarTitulo(Long id)
+    public Anime buscarPorId(Long id)
     {
         return animeRepository.findById(id).orElseThrow(AnimeNotFoundException::new);
     }
@@ -34,7 +34,7 @@ public class AnimeService
 
     public Anime atualizarAnime(Long id, String titulo)
     {
-        Anime anime = buscarTitulo(id);
+        Anime anime = buscarPorId(id);
 
         anime.setTitulo(titulo);
 
@@ -44,7 +44,7 @@ public class AnimeService
 
     public Anime deletarAnime(Long id)
     {
-        Anime anime = buscarTitulo(id);
+        Anime anime = buscarPorId(id);
 
         animeRepository.delete(anime);
         return anime;
