@@ -1,9 +1,6 @@
 package com.senpaiclub.senpaiclub.infra;
 
-import com.senpaiclub.senpaiclub.exceptions.AnimeAlreadyExistsException;
-import com.senpaiclub.senpaiclub.exceptions.AnimeNotFoundException;
-import com.senpaiclub.senpaiclub.exceptions.MangaNotFoundException;
-import com.senpaiclub.senpaiclub.exceptions.UsuarioNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -36,6 +33,13 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler
 
     @ExceptionHandler(AnimeAlreadyExistsException.class)
     private ResponseEntity<RestErrorMessage> AnimeAlreadyExistsException(AnimeAlreadyExistsException exception)
+    {
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
+    }
+
+    @ExceptionHandler(EmailJaCadastradoException.class)
+    private ResponseEntity<RestErrorMessage> EmailJaCadastradoException(EmailJaCadastradoException exception)
     {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
