@@ -2,8 +2,12 @@ package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.AnimeRequest;
 import com.senpaiclub.senpaiclub.model.Anime;
+import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,33 +24,34 @@ public class AnimeController
     }
 
     @GetMapping
-    public List<Anime> listarAnimes()
+    public ResponseEntity<List<Anime>> listarAnimes()
     {
-        return animeService.listarTodosAnimes();
+        return ResponseEntity.ok(animeService.listarTodosAnimes());
     }
 
     @GetMapping("/{id}")
-    public Anime getAnime(@PathVariable Long id)
+    public ResponseEntity<Anime> getAnime(@PathVariable Long id)
     {
-        return animeService.buscarPorId(id);
+        return ResponseEntity.ok(animeService.buscarPorId(id));
     }
 
     @PostMapping
-    public Anime criarAnime(@Valid @RequestBody AnimeRequest request)
+    public ResponseEntity<Anime> criarAnime(@Valid @RequestBody AnimeRequest request)
     {
-        return animeService.criarAnime(request.titulo());
+        return ResponseEntity.status(HttpStatus.CREATED).body(animeService.criarAnime(request.titulo()));
     }
 
     @PutMapping("/{id}")
-    public Anime atualizarAnime(@PathVariable Long id, @Valid @RequestBody AnimeRequest request)
+    public ResponseEntity<Anime> atualizarAnime(@PathVariable Long id, @Valid @RequestBody AnimeRequest request)
     {
-        return animeService.atualizarAnime(id,request.titulo());
+        return ResponseEntity.ok(animeService.atualizarAnime(id, request.titulo()));
     }
 
     @DeleteMapping("/{id}")
-    public Anime deletarAnime(@PathVariable Long id)
+    public ResponseEntity<Anime> deletarAnime(@PathVariable Long id)
     {
-        return animeService.deletarAnime(id);
+        animeService.deletarAnime(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
