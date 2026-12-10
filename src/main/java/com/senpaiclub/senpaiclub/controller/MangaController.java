@@ -1,13 +1,12 @@
 package com.senpaiclub.senpaiclub.controller;
 
+import com.senpaiclub.senpaiclub.dto.MangaRequest;
+import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.MangaService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/mangas")
@@ -20,15 +19,33 @@ public class MangaController
     }
 
     @GetMapping
-    public List<String> listarMangas()
+    public List<Manga> listarMangas()
     {
-        return mangaService.listarTodosMangas();
+        return mangaService.listarMangas();
     }
 
     @GetMapping("/{id}")
-    public Optional<String> getManga(@PathVariable long id)
+    public Manga getManga(@PathVariable long id)
     {
         return mangaService.buscarObra(id);
+    }
+
+    @PostMapping
+    public Manga criarManga(@Valid @RequestBody MangaRequest request)
+    {
+        return mangaService.criarManga(request.manga());
+    }
+
+    @PutMapping("/{id}")
+    public Manga atualizarManga(@PathVariable long id, @Valid @RequestBody MangaRequest request)
+    {
+        return mangaService.atualizarManga(id, request.manga());
+    }
+
+    @DeleteMapping("/{id}")
+    public Manga deletarManga(@PathVariable long id)
+    {
+        return mangaService.deletarManga(id);
     }
 
 }

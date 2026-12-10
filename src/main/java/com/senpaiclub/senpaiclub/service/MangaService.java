@@ -1,25 +1,54 @@
 package com.senpaiclub.senpaiclub.service;
 
+import com.senpaiclub.senpaiclub.exceptions.MangaAlreadyExistsException;
 import com.senpaiclub.senpaiclub.exceptions.MangaNotFoundException;
+import com.senpaiclub.senpaiclub.model.Manga;
+import com.senpaiclub.senpaiclub.repository.MangaRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.List;
 
 @Service
 public class MangaService {
-    private final Map<Long, String> mangas = new HashMap<>(Map.of(
-            1L, "tokyo ghoul",
-            2L, "sousou no frieren"
-    ));
+    private final MangaRepository mangaRepository;
 
-    public List<String> listarTodosMangas()
-    {
-        return new ArrayList<>(mangas.values());
+    public MangaService(MangaRepository mangaRepository) {
+        this.mangaRepository = mangaRepository;
     }
 
-    public Optional<String> buscarObra(Long id)
+    public List<Manga> listarMangas()
     {
-        return Optional.ofNullable(mangas.get(id)).orElseThrow(MangaNotFoundException::new).describeConstable();
+        return mangaRepository.findAll();
+    }
+
+    public Manga buscarObra(Long id)
+    {
+        return mangaRepository.findById(id).orElseThrow(MangaNotFoundException::new);
+    }
+
+    public Manga criarManga(String nome)
+    {
+        if(mangaRepository.existsByNome(nome)) throw new MangaAlreadyExistsException();
+
+        return mangaRepository.save(new Manga(nome));
+    }
+
+    public Manga atualizarManga(Long id, String nome)
+    {
+        if (mangaRepository.existsByNomeAndIdNot(nome, id)) throw new MangaAlreadyExistsException();
+
+        Manga manga = buscarObra(id);
+
+        manga.setNome(nome);
+        return mangaRepository.save(manga);
+    }
+
+    public Manga deletarManga(Long id)
+    {
+        Manga manga = buscarObra(id);
+
+        mangaRepository.delete(manga);
+        return manga;
     }
 
 }
