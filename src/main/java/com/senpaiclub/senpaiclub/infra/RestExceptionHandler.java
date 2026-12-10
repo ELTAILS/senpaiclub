@@ -12,13 +12,26 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import java.util.stream.Collectors;
+
 @ControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler
 {
     @Override
     protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request)
     {
-        return super.handleMethodArgumentNotValid(ex, headers, status, request);
+        String mensagens = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> error.getDefaultMessage())
+                .collect(Collectors.joining(", "));
+
+        RestErrorMessage resposta = new RestErrorMessage(
+                status.value(),
+                mensagens
+        );
+
+        return ResponseEntity.status(status).body(resposta);
     }
 
     @ExceptionHandler(AnimeNotFoundException.class)
