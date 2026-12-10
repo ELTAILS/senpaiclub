@@ -42,12 +42,11 @@ public class AnimeService
 
     }
 
-    public Anime deletarAnime(Long id)
+    public void deletarAnime(Long id)
     {
         Anime anime = buscarPorId(id);
 
         animeRepository.delete(anime);
-        return anime;
     }
 
 }

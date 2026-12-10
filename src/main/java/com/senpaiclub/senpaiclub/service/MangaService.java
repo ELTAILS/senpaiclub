@@ -43,12 +43,11 @@ public class MangaService {
         return mangaRepository.save(manga);
     }
 
-    public Manga deletarManga(Long id)
+    public void deletarManga(Long id)
     {
         Manga manga = buscarObra(id);
 
         mangaRepository.delete(manga);
-        return manga;
     }
 
 }

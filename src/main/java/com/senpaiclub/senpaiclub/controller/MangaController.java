@@ -4,6 +4,8 @@ import com.senpaiclub.senpaiclub.dto.MangaRequest;
 import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.MangaService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,6 +14,7 @@ import java.util.List;
 @RequestMapping("/mangas")
 public class MangaController
 {
+
     private final MangaService mangaService;
 
     public MangaController(MangaService mangaService) {
@@ -19,33 +22,34 @@ public class MangaController
     }
 
     @GetMapping
-    public List<Manga> listarMangas()
+    public ResponseEntity<List<Manga>> listarMangas()
     {
-        return mangaService.listarMangas();
+        return ResponseEntity.ok(mangaService.listarMangas());
     }
 
     @GetMapping("/{id}")
-    public Manga getManga(@PathVariable long id)
+    public ResponseEntity<Manga> getManga(@PathVariable long id)
     {
-        return mangaService.buscarObra(id);
+        return ResponseEntity.ok(mangaService.buscarObra(id));
     }
 
     @PostMapping
-    public Manga criarManga(@Valid @RequestBody MangaRequest request)
+    public ResponseEntity<Manga> criarManga(@Valid @RequestBody MangaRequest request)
     {
-        return mangaService.criarManga(request.manga());
+        return ResponseEntity.status(HttpStatus.CREATED).body(mangaService.criarManga(request.manga()));
     }
 
     @PutMapping("/{id}")
-    public Manga atualizarManga(@PathVariable long id, @Valid @RequestBody MangaRequest request)
+    public ResponseEntity<Manga> atualizarManga(@PathVariable long id, @Valid @RequestBody MangaRequest request)
     {
-        return mangaService.atualizarManga(id, request.manga());
+        return ResponseEntity.ok(mangaService.atualizarManga(id,request.manga()));
     }
 
     @DeleteMapping("/{id}")
-    public Manga deletarManga(@PathVariable long id)
+    public ResponseEntity<Manga> deletarManga(@PathVariable long id)
     {
-        return mangaService.deletarManga(id);
+        mangaService.deletarManga(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
