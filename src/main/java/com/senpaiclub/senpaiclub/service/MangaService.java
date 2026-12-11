@@ -21,7 +21,7 @@ public class MangaService {
         return mangaRepository.findAll();
     }
 
-    public Manga buscarObra(Long id)
+    public Manga buscarPorId(Long id)
     {
         return mangaRepository.findById(id).orElseThrow(MangaNotFoundException::new);
     }
@@ -37,7 +37,7 @@ public class MangaService {
     {
         if (mangaRepository.existsByNomeAndIdNot(nome, id)) throw new MangaAlreadyExistsException();
 
-        Manga manga = buscarObra(id);
+        Manga manga = buscarPorId(id);
 
         manga.setNome(nome);
         return mangaRepository.save(manga);
@@ -45,7 +45,7 @@ public class MangaService {
 
     public void deletarManga(Long id)
     {
-        Manga manga = buscarObra(id);
+        Manga manga = buscarPorId(id);
 
         mangaRepository.delete(manga);
     }
