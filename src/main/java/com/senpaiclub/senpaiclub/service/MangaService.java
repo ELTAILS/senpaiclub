@@ -28,18 +28,18 @@ public class MangaService {
 
     public Manga criarManga(String nome)
     {
-        if(mangaRepository.existsByNome(nome)) throw new MangaAlreadyExistsException();
+        if(mangaRepository.existsByTitulo(nome)) throw new MangaAlreadyExistsException();
 
         return mangaRepository.save(new Manga(nome));
     }
 
     public Manga atualizarManga(Long id, String nome)
     {
-        if (mangaRepository.existsByNomeAndIdNot(nome, id)) throw new MangaAlreadyExistsException();
+        if (mangaRepository.existsByTituloAndIdNot(nome, id)) throw new MangaAlreadyExistsException();
 
         Manga manga = buscarPorId(id);
 
-        manga.setNome(nome);
+        manga.setTitulo(nome);
         return mangaRepository.save(manga);
     }
 

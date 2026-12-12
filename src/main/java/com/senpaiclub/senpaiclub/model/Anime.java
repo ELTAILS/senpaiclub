@@ -3,6 +3,7 @@ package com.senpaiclub.senpaiclub.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "anime")
 public class Anime
 {
     @Id

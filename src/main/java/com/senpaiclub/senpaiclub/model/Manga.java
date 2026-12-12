@@ -3,6 +3,7 @@ package com.senpaiclub.senpaiclub.model;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "manga")
 public class Manga
 {
     @Id
@@ -10,23 +11,23 @@ public class Manga
     private Long id;
 
     @Column(nullable = false)
-    private String nome;
+    private String titulo;
 
     public Manga(){}
 
     public Manga(String manga) {
-        this.nome = manga;
+        this.titulo = manga;
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getNome() {
-        return nome;
+    public String getTitulo() {
+        return titulo;
     }
 
-    public void setNome(String manga) {
-        this.nome = manga;
+    public void setTitulo(String manga) {
+        this.titulo = manga;
     }
 }
