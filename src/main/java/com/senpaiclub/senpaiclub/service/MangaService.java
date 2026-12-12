@@ -28,8 +28,6 @@ public class MangaService {
 
     public Manga criarManga(String nome)
     {
-        if(mangaRepository.existsByTitulo(nome)) throw new MangaAlreadyExistsException();
-
         return mangaRepository.save(new Manga(nome));
     }
 
