@@ -52,4 +52,8 @@ public class MangaController
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/{mangaId}/temas/{temaId}")
+    public ResponseEntity<Manga> vincularTema(@PathVariable Long mangaId, @PathVariable Long temaId) {
+        return ResponseEntity.ok(mangaService.vincularTema(mangaId, temaId));
+    }
 }

@@ -52,4 +52,8 @@ public class Manga
         if(temas.remove(tema)) tema.removerManga(this);
     }
 
+    public Set<Tema> getTemas(){
+        return temas;
+    }
+
 }

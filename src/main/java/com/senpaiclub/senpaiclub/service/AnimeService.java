@@ -1,5 +1,6 @@
 package com.senpaiclub.senpaiclub.service;
 
+import com.senpaiclub.senpaiclub.dto.response.AnimeResponse;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Anime;
@@ -60,7 +61,7 @@ public class AnimeService
         Anime anime = animeRepository.findById(animeId).orElseThrow(AnimeNotFoundException::new);
         Tema tema = temaRepository.findById(temaId).orElseThrow(TemaNotFoundException::new);
         anime.adicionarTema(tema);
-        return anime;              // ao fim do método, a transação grava a ligação
+        return anime;              // ao fim do metodo, a transação grava a ligação
     }
 
 }

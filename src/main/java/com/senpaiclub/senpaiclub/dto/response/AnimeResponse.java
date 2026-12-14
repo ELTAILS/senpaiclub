@@ -6,7 +6,6 @@ import java.util.Comparator;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-
 public record AnimeResponse(Long id, String titulo, Set<TemaResponse> temas) {
     public static AnimeResponse from(Anime anime) {
         return new AnimeResponse(
