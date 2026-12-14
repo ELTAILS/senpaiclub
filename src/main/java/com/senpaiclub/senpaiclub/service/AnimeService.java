@@ -1,8 +1,12 @@
 package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.exceptions.AnimeNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Anime;
+import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.repository.AnimeRepository;
+import com.senpaiclub.senpaiclub.repository.TemaRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -12,9 +16,11 @@ public class AnimeService
 {
 
     private final AnimeRepository animeRepository;
+    private final TemaRepository temaRepository;
 
-    public AnimeService(AnimeRepository animeRepository) {
+    public AnimeService(AnimeRepository animeRepository, TemaRepository temaRepository) {
         this.animeRepository = animeRepository;
+        this.temaRepository = temaRepository;
     }
 
     public List<Anime> listarTodosAnimes()
@@ -47,6 +53,14 @@ public class AnimeService
         Anime anime = buscarPorId(id);
 
         animeRepository.delete(anime);
+    }
+
+    @Transactional                 // use o import do Spring (org.springframework.transaction.annotation)
+    public Anime vincularTema(Long animeId, Long temaId) {
+        Anime anime = animeRepository.findById(animeId).orElseThrow(AnimeNotFoundException::new);
+        Tema tema = temaRepository.findById(temaId).orElseThrow(TemaNotFoundException::new);
+        anime.adicionarTema(tema);
+        return anime;              // ao fim do método, a transação grava a ligação
     }
 
 }

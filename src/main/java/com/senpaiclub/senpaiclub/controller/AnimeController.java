@@ -2,11 +2,9 @@ package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.AnimeRequest;
 import com.senpaiclub.senpaiclub.model.Anime;
-import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,6 +43,11 @@ public class AnimeController
     public ResponseEntity<Anime> atualizarAnime(@PathVariable Long id, @Valid @RequestBody AnimeRequest request)
     {
         return ResponseEntity.ok(animeService.atualizarAnime(id, request.titulo()));
+    }
+
+    @PutMapping("/{animeId}/temas/{temaId}")
+    public ResponseEntity<Anime> vincularTema(@PathVariable Long animeId, @PathVariable Long temaId) {
+        return ResponseEntity.ok(animeService.vincularTema(animeId, temaId));
     }
 
     @DeleteMapping("/{id}")
