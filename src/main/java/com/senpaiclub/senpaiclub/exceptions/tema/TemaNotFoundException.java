@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.exceptions;
+package com.senpaiclub.senpaiclub.exceptions.tema;
 
 public class TemaNotFoundException extends RuntimeException {
     public TemaNotFoundException() {

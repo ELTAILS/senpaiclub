@@ -1,6 +1,13 @@
 package com.senpaiclub.senpaiclub.infra;
 
-import com.senpaiclub.senpaiclub.exceptions.*;
+import com.senpaiclub.senpaiclub.exceptions.anime.AnimeAlreadyExistsException;
+import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.manga.MangaAlreadyExistsException;
+import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.tema.TemaJaCadastradoException;
+import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
+import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import org.jspecify.annotations.Nullable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;

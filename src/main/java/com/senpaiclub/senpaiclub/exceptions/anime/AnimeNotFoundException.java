@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.exceptions;
+package com.senpaiclub.senpaiclub.exceptions.anime;
 
 public class AnimeNotFoundException extends RuntimeException{
     public AnimeNotFoundException()

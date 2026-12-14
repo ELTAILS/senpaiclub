@@ -1,7 +1,7 @@
 package com.senpaiclub.senpaiclub.service;
 
-import com.senpaiclub.senpaiclub.exceptions.MangaAlreadyExistsException;
-import com.senpaiclub.senpaiclub.exceptions.MangaNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.manga.MangaAlreadyExistsException;
+import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.repository.MangaRepository;
 import org.springframework.stereotype.Service;

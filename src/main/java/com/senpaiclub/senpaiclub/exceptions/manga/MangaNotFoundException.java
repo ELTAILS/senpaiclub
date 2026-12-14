@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.exceptions;
+package com.senpaiclub.senpaiclub.exceptions.manga;
 
 public class MangaNotFoundException extends RuntimeException
 {

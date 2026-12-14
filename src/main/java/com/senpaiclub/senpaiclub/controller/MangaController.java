@@ -1,6 +1,6 @@
 package com.senpaiclub.senpaiclub.controller;
 
-import com.senpaiclub.senpaiclub.dto.MangaRequest;
+import com.senpaiclub.senpaiclub.dto.resquest.MangaRequest;
 import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.MangaService;
 import jakarta.validation.Valid;

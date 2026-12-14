@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.dto;
+package com.senpaiclub.senpaiclub.dto.response;
 
 import com.senpaiclub.senpaiclub.model.Anime;
 

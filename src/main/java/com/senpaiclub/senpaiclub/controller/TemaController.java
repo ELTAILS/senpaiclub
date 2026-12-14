@@ -1,6 +1,6 @@
 package com.senpaiclub.senpaiclub.controller;
 
-import com.senpaiclub.senpaiclub.dto.TemaRequest;
+import com.senpaiclub.senpaiclub.dto.resquest.TemaRequest;
 import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.service.TemaService;
 import jakarta.validation.Valid;

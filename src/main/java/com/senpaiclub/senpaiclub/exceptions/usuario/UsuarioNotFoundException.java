@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.exceptions;
+package com.senpaiclub.senpaiclub.exceptions.usuario;
 
 public class UsuarioNotFoundException extends RuntimeException {
     public UsuarioNotFoundException() { super("Usuario não encontrado"); }

@@ -1,7 +1,7 @@
 package com.senpaiclub.senpaiclub.service;
 
-import com.senpaiclub.senpaiclub.exceptions.TemaJaCadastradoException;
-import com.senpaiclub.senpaiclub.exceptions.TemaNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.tema.TemaJaCadastradoException;
+import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.repository.TemaRepository;
 import org.springframework.stereotype.Service;

@@ -1,7 +1,7 @@
 package com.senpaiclub.senpaiclub.service;
 
-import com.senpaiclub.senpaiclub.exceptions.AnimeNotFoundException;
-import com.senpaiclub.senpaiclub.exceptions.TemaNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Anime;
 import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.repository.AnimeRepository;
