@@ -54,4 +54,9 @@ public class Anime
     public void removerTema(Tema tema) {
         if (temas.remove(tema)) tema.removerAnime(this);
     }
+
+    public Set<Tema> getTemas(){
+        return temas;
+    }
+
 }

@@ -1,0 +1,12 @@
+package com.senpaiclub.senpaiclub.dto;
+
+import com.senpaiclub.senpaiclub.model.Tema;
+
+public record TemaResponse(Long id, String nome) {
+    public static TemaResponse from(Tema tema){
+        return new TemaResponse(
+                tema.getId(),
+                tema.getNome()
+        );
+    }
+}
