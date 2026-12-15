@@ -1,7 +1,6 @@
 package com.senpaiclub.senpaiclub.controller;
 
-import com.senpaiclub.senpaiclub.dto.response.AnimeResponse;
-import com.senpaiclub.senpaiclub.dto.resquest.AnimeRequest;
+import com.senpaiclub.senpaiclub.dto.request.AnimeRequest;
 import com.senpaiclub.senpaiclub.model.Anime;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import jakarta.validation.Valid;

@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.dto.resquest;
+package com.senpaiclub.senpaiclub.dto.request;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
