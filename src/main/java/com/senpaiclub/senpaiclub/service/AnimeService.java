@@ -70,4 +70,8 @@ public class AnimeService
         return AnimeResponse.from(anime);
     }
 
+    public List<AnimeResponse> buscarPorTema(String tema){
+        return animeRepository.buscarPorTema(tema).stream().map(AnimeResponse::from).toList();
+    }
+
 }

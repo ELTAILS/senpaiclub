@@ -22,27 +22,24 @@ public class AnimeController
     }
 
     @GetMapping
-    public ResponseEntity<List<AnimeResponse>> listarAnimes()
-    {
+    public ResponseEntity<List<AnimeResponse>> listarAnimes(@RequestParam(required = false) String tema){
+        if(tema != null && !tema.isBlank()) return ResponseEntity.ok(animeService.buscarPorTema(tema));
         return ResponseEntity.ok(animeService.listarTodosAnimes());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AnimeResponse> getAnime(@PathVariable Long id)
-    {
+    public ResponseEntity<AnimeResponse> getAnime(@PathVariable Long id) {
         return ResponseEntity.ok(animeService.buscarPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<AnimeResponse> criarAnime(@Valid @RequestBody AnimeRequest request)
-    {
+    public ResponseEntity<AnimeResponse> criarAnime(@Valid @RequestBody AnimeRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(animeService.criarAnime(request.titulo()));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<AnimeResponse> atualizarAnime(@PathVariable Long id, @Valid @RequestBody AnimeRequest request)
-    {
+    public ResponseEntity<AnimeResponse> atualizarAnime(@PathVariable Long id, @Valid @RequestBody AnimeRequest request) {
         return ResponseEntity.ok(animeService.atualizarAnime(id, request.titulo()));
     }
 
@@ -52,8 +49,7 @@ public class AnimeController
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<AnimeResponse> deletarAnime(@PathVariable Long id)
-    {
+    public ResponseEntity<AnimeResponse> deletarAnime(@PathVariable Long id) {
         animeService.deletarAnime(id);
         return ResponseEntity.noContent().build();
     }
