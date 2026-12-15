@@ -1,6 +1,7 @@
 package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.request.MangaRequest;
+import com.senpaiclub.senpaiclub.dto.response.MangaResponse;
 import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.MangaService;
 import jakarta.validation.Valid;
@@ -22,25 +23,26 @@ public class MangaController
     }
 
     @GetMapping
-    public ResponseEntity<List<Manga>> listarMangas()
+    public ResponseEntity<List<MangaResponse>> listarMangas()
     {
         return ResponseEntity.ok(mangaService.listarMangas());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Manga> getManga(@PathVariable Long id)
+    public ResponseEntity<MangaResponse> getManga(@PathVariable Long id)
     {
         return ResponseEntity.ok(mangaService.buscarPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<Manga> criarManga(@Valid @RequestBody MangaRequest request)
+    public ResponseEntity<MangaResponse> criarManga(@Valid @RequestBody MangaRequest request)
     {
-        return ResponseEntity.status(HttpStatus.CREATED).body(mangaService.criarManga(request.titulo()));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(mangaService.criarManga(request.titulo()));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Manga> atualizarManga(@PathVariable Long id, @Valid @RequestBody MangaRequest request)
+    public ResponseEntity<MangaResponse> atualizarManga(@PathVariable Long id, @Valid @RequestBody MangaRequest request)
     {
         return ResponseEntity.ok(mangaService.atualizarManga(id,request.titulo()));
     }
@@ -53,7 +55,7 @@ public class MangaController
     }
 
     @PutMapping("/{mangaId}/temas/{temaId}")
-    public ResponseEntity<Manga> vincularTema(@PathVariable Long mangaId, @PathVariable Long temaId) {
+    public ResponseEntity<MangaResponse> vincularTema(@PathVariable Long mangaId, @PathVariable Long temaId) {
         return ResponseEntity.ok(mangaService.vincularTema(mangaId, temaId));
     }
 }
