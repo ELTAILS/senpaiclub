@@ -2,7 +2,6 @@ package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.request.MangaRequest;
 import com.senpaiclub.senpaiclub.dto.response.MangaResponse;
-import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.service.MangaService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

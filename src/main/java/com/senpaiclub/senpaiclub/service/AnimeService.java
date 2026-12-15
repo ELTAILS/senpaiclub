@@ -1,13 +1,10 @@
 package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.dto.response.AnimeResponse;
-import com.senpaiclub.senpaiclub.dto.response.MangaResponse;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeAlreadyExistsException;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
-import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Anime;
-import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.repository.AnimeRepository;
 import com.senpaiclub.senpaiclub.repository.TemaRepository;
