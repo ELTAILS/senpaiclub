@@ -4,11 +4,12 @@ import com.senpaiclub.senpaiclub.dto.request.AnimeRequest;
 import com.senpaiclub.senpaiclub.dto.response.AnimeResponse;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/animes")
@@ -22,9 +23,13 @@ public class AnimeController
     }
 
     @GetMapping
-    public ResponseEntity<List<AnimeResponse>> listarAnimes(@RequestParam(required = false) String tema){
-        if(tema != null && !tema.isBlank()) return ResponseEntity.ok(animeService.buscarPorTema(tema));
-        return ResponseEntity.ok(animeService.listarTodosAnimes());
+    public ResponseEntity<Page<AnimeResponse>> listarAnimes(@RequestParam(required = false) String tema, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size);
+
+        if (tema != null && !tema.isBlank())
+            return ResponseEntity.ok(animeService.buscarPorTema(tema, pageable));
+        return ResponseEntity.ok(animeService.listarTodosAnimes(pageable));
     }
 
     @GetMapping("/{id}")

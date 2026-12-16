@@ -8,6 +8,8 @@ import com.senpaiclub.senpaiclub.model.Anime;
 import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.repository.AnimeRepository;
 import com.senpaiclub.senpaiclub.repository.TemaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
@@ -30,8 +32,8 @@ public class AnimeService
     }
 
     @Transactional(readOnly = true)
-    public List<AnimeResponse> listarTodosAnimes() {
-        return animeRepository.findAll().stream().map(AnimeResponse::from).toList();
+    public Page<AnimeResponse> listarTodosAnimes(Pageable pageable) {
+        return animeRepository.findAll(pageable).map(AnimeResponse::from);
     }
 
     @Transactional(readOnly = true)
@@ -70,8 +72,8 @@ public class AnimeService
         return AnimeResponse.from(anime);
     }
 
-    public List<AnimeResponse> buscarPorTema(String tema){
-        return animeRepository.buscarPorTema(tema).stream().map(AnimeResponse::from).toList();
+    public Page<AnimeResponse> buscarPorTema(String tema, Pageable pageable) {
+        return animeRepository.buscarPorTema(tema, pageable).map(AnimeResponse::from);
     }
 
 }
