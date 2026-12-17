@@ -1,7 +1,6 @@
 package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.dto.response.AnimeResponse;
-import com.senpaiclub.senpaiclub.exceptions.anime.AnimeAlreadyExistsException;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Anime;
@@ -50,9 +49,6 @@ public class AnimeService
     @Transactional
     public AnimeResponse atualizarAnime(Long id, String titulo) {
         Anime anime = buscarEntidade(id);
-
-       if(animeRepository.existsByTituloAndIdNot(titulo,id))
-           throw new AnimeAlreadyExistsException();
 
         anime.setTitulo(titulo);
         return AnimeResponse.from(anime);

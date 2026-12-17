@@ -1,7 +1,6 @@
 package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.dto.response.MangaResponse;
-import com.senpaiclub.senpaiclub.exceptions.manga.MangaAlreadyExistsException;
 import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.model.Manga;
@@ -46,9 +45,6 @@ public class MangaService {
     @Transactional
     public MangaResponse atualizarManga(Long id, String titulo) {
         Manga manga = buscarEntidade(id);
-
-        if (mangaRepository.existsByTituloAndIdNot(titulo, id))
-            throw new MangaAlreadyExistsException();
 
         manga.setTitulo(titulo);
         return MangaResponse.from(manga);

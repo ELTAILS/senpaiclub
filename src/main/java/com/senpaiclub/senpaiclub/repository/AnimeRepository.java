@@ -10,7 +10,6 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface AnimeRepository extends JpaRepository<Anime, Long> {
-    boolean existsByTituloAndIdNot(String titulo, Long id);
     @Query("""
         SELECT DISTINCT a FROM Anime a JOIN a.temas t WHERE LOWER(t.nome) = LOWER(:tema)
     """)

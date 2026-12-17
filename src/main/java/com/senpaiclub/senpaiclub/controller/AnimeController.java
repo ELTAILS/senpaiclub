@@ -4,6 +4,8 @@ import com.senpaiclub.senpaiclub.dto.request.AnimeRequest;
 import com.senpaiclub.senpaiclub.dto.response.AnimeResponse;
 import com.senpaiclub.senpaiclub.service.AnimeService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -23,7 +25,9 @@ public class AnimeController
     }
 
     @GetMapping
-    public ResponseEntity<Page<AnimeResponse>> listarAnimes(@RequestParam(required = false) String tema, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<Page<AnimeResponse>> listarAnimes(@RequestParam(required = false) String tema,
+                                                            @RequestParam(defaultValue = "0") @Min(0) int page,
+                                                            @RequestParam(defaultValue = "10") @Min(1) @Max(50) int size) {
 
         Pageable pageable = PageRequest.of(page, size);
 
