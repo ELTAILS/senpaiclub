@@ -9,8 +9,8 @@ import com.senpaiclub.senpaiclub.repository.AnimeRepository;
 import com.senpaiclub.senpaiclub.repository.TemaRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 

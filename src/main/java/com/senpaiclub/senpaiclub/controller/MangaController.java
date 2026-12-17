@@ -4,11 +4,15 @@ import com.senpaiclub.senpaiclub.dto.request.MangaRequest;
 import com.senpaiclub.senpaiclub.dto.response.MangaResponse;
 import com.senpaiclub.senpaiclub.service.MangaService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/mangas")
@@ -22,9 +26,19 @@ public class MangaController
     }
 
     @GetMapping
-    public ResponseEntity<List<MangaResponse>> listarMangas()
-    {
-        return ResponseEntity.ok(mangaService.listarMangas());
+    public ResponseEntity<Page<MangaResponse>> listarMangas(@RequestParam(required = false) String tema,
+                                                            @RequestParam(defaultValue = "0") @Min(0) int page,
+                                                            @RequestParam(defaultValue = "10") @Min(1) @Max(50) int size) {
+        Sort sort = Sort.by(
+                Sort.Order.asc("titulo").ignoreCase(),
+                Sort.Order.asc("id")
+        );
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        if (tema != null && !tema.isBlank())
+            return ResponseEntity.ok(mangaService.buscarPorTema(tema, pageable));
+        return ResponseEntity.ok(mangaService.listarMangas(pageable));
     }
 
     @GetMapping("/{id}")

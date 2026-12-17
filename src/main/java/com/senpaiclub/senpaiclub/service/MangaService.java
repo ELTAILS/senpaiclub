@@ -7,10 +7,10 @@ import com.senpaiclub.senpaiclub.model.Manga;
 import com.senpaiclub.senpaiclub.model.Tema;
 import com.senpaiclub.senpaiclub.repository.MangaRepository;
 import com.senpaiclub.senpaiclub.repository.TemaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 public class MangaService {
@@ -27,8 +27,8 @@ public class MangaService {
     }
 
     @Transactional(readOnly = true)
-    public List<MangaResponse> listarMangas() {
-        return mangaRepository.findAll().stream().map(MangaResponse::from).toList();
+    public Page<MangaResponse> listarMangas(Pageable pageable) {
+        return mangaRepository.findAll(pageable).map(MangaResponse::from);
     }
 
     @Transactional(readOnly = true)
@@ -62,6 +62,10 @@ public class MangaService {
         Tema tema = temaRepository.findById(temaId).orElseThrow(TemaNotFoundException::new);
         manga.adicionarTema(tema);
         return MangaResponse.from(manga);
+    }
+
+    public Page<MangaResponse> buscarPorTema(String tema, Pageable pageable){
+        return mangaRepository.buscarPorTema(tema,pageable).map(MangaResponse::from);
     }
 
 }
