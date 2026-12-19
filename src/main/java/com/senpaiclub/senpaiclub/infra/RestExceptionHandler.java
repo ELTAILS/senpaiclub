@@ -7,21 +7,24 @@ import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.util.stream.Collectors;
 
-@ControllerAdvice
+@RestControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
+    private static final Logger log = LoggerFactory.getLogger(RestExceptionHandler.class);
     @Override
     protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         String mensagens = ex.getBindingResult()
@@ -34,57 +37,68 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
                 status.value(),
                 mensagens
         );
-
+        log.warn("Validação falhou: {}", mensagens);
         return ResponseEntity.status(status).body(resposta);
     }
 
     @ExceptionHandler(AnimeNotFoundException.class)
     private ResponseEntity<RestErrorMessage> AnimeNotFoundException(AnimeNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
+        log.warn("Anime não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(UsuarioNotFoundException.class)
     private ResponseEntity<RestErrorMessage> UsuarioNotFoundException(UsuarioNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
+        log.warn("Usuario não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(EmailJaCadastradoException.class)
     private ResponseEntity<RestErrorMessage> EmailJaCadastradoException(EmailJaCadastradoException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
+        log.warn("Email já cadastrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
     }
 
     @ExceptionHandler(MangaNotFoundException.class)
     private ResponseEntity<RestErrorMessage> MangaNotFoundException(MangaNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
+        log.warn("Manga não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(TemaNotFoundException.class)
     private ResponseEntity<RestErrorMessage> temaNotFoundException(TemaNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
+        log.warn("Tema não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(TemaJaCadastradoException.class)
     private ResponseEntity<RestErrorMessage> temaJaCadastradoException(TemaJaCadastradoException exception){
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
+        log.warn("Tema já cadatrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
     }
 
     @Override
-    protected ResponseEntity<Object> handleHandlerMethodValidationException(HandlerMethodValidationException ex,
+    protected ResponseEntity<Object> handleMissingServletRequestParameter(
+            MissingServletRequestParameterException ex,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        RestErrorMessage resposta = new RestErrorMessage(HttpStatus.BAD_REQUEST.value(),
-                "Parâmetros de paginação inválidos");
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
+
+        RestErrorMessage resposta = new RestErrorMessage(
+                status.value(),
+                "Parâmetro obrigatório ausente: " + ex.getParameterName());
+
+        return ResponseEntity.status(status).body(resposta);
     }
 
     @ExceptionHandler(RuntimeException.class)
     private ResponseEntity<RestErrorMessage> eventRuntimeException(RuntimeException exception) {
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), exception.getMessage());
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Erro interno ");
+        log.error("Erro interno não tratado", exception);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(threatResponse);
     }
 
