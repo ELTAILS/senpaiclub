@@ -9,6 +9,7 @@ import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -84,14 +85,23 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @Override
-    protected ResponseEntity<Object> handleMissingServletRequestParameter(
-            MissingServletRequestParameterException ex,
-            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+    protected ResponseEntity<Object> handleTypeMismatch(
+            TypeMismatchException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
+
+        String mensagem = "Valor inválido para o parâmetro "
+                + ex.getPropertyName() + ": " + ex.getValue();
 
         RestErrorMessage resposta = new RestErrorMessage(
                 status.value(),
-                "Parâmetro obrigatório ausente: " + ex.getParameterName());
-        log.warn("Parâmetro obrigatório ausente: {}", ex.getMessage());
+                mensagem
+        );
+
+        log.warn("Valor inválido para o parâmetro {}: {}",
+                ex.getPropertyName(), ex.getValue());
+
         return ResponseEntity.status(status).body(resposta);
     }
 
