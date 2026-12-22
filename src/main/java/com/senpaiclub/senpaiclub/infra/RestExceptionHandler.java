@@ -91,7 +91,7 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         RestErrorMessage resposta = new RestErrorMessage(
                 status.value(),
                 "Parâmetro obrigatório ausente: " + ex.getParameterName());
-
+        log.warn("Parâmetro obrigatório ausente: {}", ex.getMessage());
         return ResponseEntity.status(status).body(resposta);
     }
 
