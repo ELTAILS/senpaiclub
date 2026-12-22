@@ -79,7 +79,7 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(TemaJaCadastradoException.class)
     private ResponseEntity<RestErrorMessage> temaJaCadastradoException(TemaJaCadastradoException exception){
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
-        log.warn("Tema já cadatrado: {}", exception.getMessage());
+        log.warn("Tema já cadastrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
     }
 
@@ -95,9 +95,9 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(status).body(resposta);
     }
 
-    @ExceptionHandler(RuntimeException.class)
-    private ResponseEntity<RestErrorMessage> eventRuntimeException(RuntimeException exception) {
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Erro interno ");
+    @ExceptionHandler(Exception.class)
+    private ResponseEntity<RestErrorMessage> eventException(Exception exception) {
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Erro interno");
         log.error("Erro interno não tratado", exception);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(threatResponse);
     }

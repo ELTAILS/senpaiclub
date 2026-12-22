@@ -46,6 +46,11 @@ public class AnimeController
         return ResponseEntity.ok(animeService.buscarPorId(id));
     }
 
+    @GetMapping("/teste-erro")
+    public ResponseEntity<AnimeResponse> testeErro() throws Exception {
+        throw new Exception("teste");
+    }
+
     @PostMapping
     public ResponseEntity<AnimeResponse> criarAnime(@Valid @RequestBody AnimeRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
