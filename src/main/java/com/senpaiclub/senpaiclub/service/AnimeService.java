@@ -15,9 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
 
 @Service
-public class AnimeService
-{
-
+public class AnimeService {
     private final AnimeRepository animeRepository;
     private final TemaRepository temaRepository;
 
@@ -62,12 +60,13 @@ public class AnimeService
 
     @Transactional
     public AnimeResponse vincularTema(Long animeId, Long temaId) {
-        Anime anime = animeRepository.findById(animeId).orElseThrow(AnimeNotFoundException::new);
+        Anime anime = buscarEntidade(animeId);
         Tema tema = temaRepository.findById(temaId).orElseThrow(TemaNotFoundException::new);
         anime.adicionarTema(tema);
         return AnimeResponse.from(anime);
     }
 
+    @Transactional(readOnly = true)
     public Page<AnimeResponse> buscarPorTema(String tema, Pageable pageable) {
         return animeRepository.buscarPorTema(tema, pageable).map(AnimeResponse::from);
     }

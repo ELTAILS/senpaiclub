@@ -64,6 +64,7 @@ public class MangaService {
         return MangaResponse.from(manga);
     }
 
+    @Transactional(readOnly = true)
     public Page<MangaResponse> buscarPorTema(String tema, Pageable pageable){
         return mangaRepository.buscarPorTema(tema,pageable).map(MangaResponse::from);
     }

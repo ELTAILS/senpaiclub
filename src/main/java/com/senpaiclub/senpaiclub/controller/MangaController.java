@@ -42,27 +42,23 @@ public class MangaController
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MangaResponse> getManga(@PathVariable Long id)
-    {
+    public ResponseEntity<MangaResponse> getManga(@PathVariable Long id) {
         return ResponseEntity.ok(mangaService.buscarPorId(id));
     }
 
     @PostMapping
-    public ResponseEntity<MangaResponse> criarManga(@Valid @RequestBody MangaRequest request)
-    {
+    public ResponseEntity<MangaResponse> criarManga(@Valid @RequestBody MangaRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(mangaService.criarManga(request.titulo()));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MangaResponse> atualizarManga(@PathVariable Long id, @Valid @RequestBody MangaRequest request)
-    {
+    public ResponseEntity<MangaResponse> atualizarManga(@PathVariable Long id, @Valid @RequestBody MangaRequest request) {
         return ResponseEntity.ok(mangaService.atualizarManga(id,request.titulo()));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletarManga(@PathVariable Long id)
-    {
+    public ResponseEntity<Void> deletarManga(@PathVariable Long id) {
         mangaService.deletarManga(id);
         return ResponseEntity.noContent().build();
     }
