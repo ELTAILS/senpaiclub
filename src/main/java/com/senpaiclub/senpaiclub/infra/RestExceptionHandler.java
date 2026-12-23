@@ -10,35 +10,43 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.TypeMismatchException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-
-import java.util.stream.Collectors;
+import org.springframework.validation.FieldError;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.TreeMap;
+import java.util.Collections;
 
 @RestControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     private static final Logger log = LoggerFactory.getLogger(RestExceptionHandler.class);
     @Override
-    protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        String mensagens = ex.getBindingResult()
-                .getFieldErrors()
-                .stream()
-                .map(error -> error.getDefaultMessage())
-                .collect(Collectors.joining(", "));
+    protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException ex,
+            HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
 
-        RestErrorMessage resposta = new RestErrorMessage(
-                status.value(),
-                mensagens
-        );
-        log.warn("Validação falhou: {}", mensagens);
+        Map<String, List<String>> errosPorCampo = new TreeMap<>();
+        for (FieldError erro : ex.getBindingResult().getFieldErrors()) {
+            errosPorCampo
+                    .computeIfAbsent(erro.getField(), campo -> new ArrayList<>())
+                    .add(erro.getDefaultMessage());
+        }
+
+        errosPorCampo.values().forEach(Collections::sort);
+        RestValidationErrorMessage resposta = new RestValidationErrorMessage(status.value(), errosPorCampo);
+        log.warn("Validação falhou: {}", errosPorCampo);
         return ResponseEntity.status(status).body(resposta);
     }
 
@@ -103,6 +111,14 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
                 ex.getPropertyName(), ex.getValue());
 
         return ResponseEntity.status(status).body(resposta);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    private ResponseEntity<RestErrorMessage> dataIntegrityViolationException(DataIntegrityViolationException exception){
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), "Não foi possível " +
+                "Conflito de dados: já existe um registro com esses valores ou ele possui vínculos ativos.");
+        log.warn("Violação de integridade de dados: {}", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
     }
 
     @ExceptionHandler(Exception.class)
