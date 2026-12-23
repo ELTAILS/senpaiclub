@@ -27,8 +27,10 @@ public class MangaController
 
     @GetMapping
     public ResponseEntity<Page<MangaResponse>> listarMangas(@RequestParam(required = false) String tema,
-                                                            @RequestParam(defaultValue = "0") @Min(0) int page,
-                                                            @RequestParam(defaultValue = "10") @Min(1) @Max(50) int size) {
+                                                            @RequestParam(defaultValue = "0") @Min(value = 0, message =
+                                                                    "page deve ser maior que ou igual à 0") int page,
+                                                            @RequestParam(defaultValue = "10") @Min(value = 1, message =
+                                                                    "size: deve ser maior que ou igual à 1") @Max(50) int size) {
         Sort sort = Sort.by(
                 Sort.Order.asc("titulo").ignoreCase(),
                 Sort.Order.asc("id")

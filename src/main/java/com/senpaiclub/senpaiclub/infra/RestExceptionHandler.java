@@ -19,6 +19,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.validation.FieldError;
 import java.util.Map;
@@ -93,24 +94,23 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @Override
-    protected ResponseEntity<Object> handleTypeMismatch(
-            TypeMismatchException ex,
+    protected ResponseEntity<Object> handleHandlerMethodValidationException(
+            HandlerMethodValidationException ex,
             HttpHeaders headers,
             HttpStatusCode status,
             WebRequest request) {
 
-        String mensagem = "Valor inválido para o parâmetro "
-                + ex.getPropertyName() + ": " + ex.getValue();
+        String message = ex.getParameterValidationResults()
+                .stream()
+                .flatMap(result -> result.getResolvableErrors().stream())
+                .map(error -> error.getDefaultMessage())
+                .findFirst()
+                .orElse("Parâmetro inválido");
 
-        RestErrorMessage resposta = new RestErrorMessage(
-                status.value(),
-                mensagem
-        );
+        log.warn("Erro de validação: {}", message);
 
-        log.warn("Valor inválido para o parâmetro {}: {}",
-                ex.getPropertyName(), ex.getValue());
-
-        return ResponseEntity.status(status).body(resposta);
+        return ResponseEntity.status(status)
+                .body(new RestErrorMessage(status.value(), message));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
