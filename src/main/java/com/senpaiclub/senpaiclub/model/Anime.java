@@ -1,7 +1,9 @@
 package com.senpaiclub.senpaiclub.model;
 
+import com.senpaiclub.senpaiclub.model.TiposEnum.Status;
 import jakarta.persistence.*;
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,6 +18,30 @@ public class Anime
     @Column(nullable = false)
     private String titulo;
 
+    @Column(columnDefinition = "TEXT")
+    private String sinopse;
+
+    @Column(name = "ano_lancamento")
+    private Integer anoLancamento;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Status status;
+
+    private Integer episodios;
+
+    @Column(name = "anilist_id", unique = true)
+    private Long anilistId;
+
+    @Column(name = "imagem_url", columnDefinition = "TEXT")
+    private String imagemUrl;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private OffsetDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private OffsetDateTime updatedAt;
+
     // 1. Definimos o relacionamento Muitos para Muitos
     @ManyToMany
     // 2. Configuramos a tabela de junção física no banco
@@ -28,9 +54,8 @@ public class Anime
 
     public Anime(){}
 
-    public Anime(String anime)
-    {
-        this.titulo = anime;
+    public Anime(String titulo) {
+        this.titulo = titulo;
     }
 
     public Long getId() {
@@ -43,6 +68,62 @@ public class Anime
 
     public void setTitulo(String titulo) {
         this.titulo = titulo;
+    }
+
+    public String getSinopse() {
+        return sinopse;
+    }
+
+    public void setSinopse(String sinopse) {
+        this.sinopse = sinopse;
+    }
+
+    public Integer getAnoLancamento() {
+        return anoLancamento;
+    }
+
+    public void setAnoLancamento(Integer anoLancamento) {
+        this.anoLancamento = anoLancamento;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public Integer getEpisodios() {
+        return episodios;
+    }
+
+    public void setEpisodios(Integer episodios) {
+        this.episodios = episodios;
+    }
+
+    public Long getAnilistId() {
+        return anilistId;
+    }
+
+    public void setAnilistId(Long anilistId) {
+        this.anilistId = anilistId;
+    }
+
+    public String getImagemUrl() {
+        return imagemUrl;
+    }
+
+    public void setImagemUrl(String imagemUrl) {
+        this.imagemUrl = imagemUrl;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
     }
 
     // 3. METODO AUXILIAR (Crucial para manter os dois lados sincronizados em memória!)

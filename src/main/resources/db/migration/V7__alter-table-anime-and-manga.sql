@@ -1,0 +1,20 @@
+ALTER table anime
+    ADD COLUMN sinopse TEXT,
+    ADD COLUMN ano_lancamento INTEGER,
+    ADD COLUMN status VARCHAR(20) CHECK (status IN ('ANUNCIADO','EM_ANDAMENTO', 'FINALIZADO','CANCELADO','HIATO')),
+    ADD COLUMN episodios INTEGER CHECK (episodios >= 0),
+    ADD COLUMN anilist_id BIGINT UNIQUE,
+    ADD COLUMN imagem_url TEXT,
+    ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+ALTER table manga
+    ADD COLUMN sinopse TEXT,
+    ADD COLUMN ano_lancamento INTEGER,
+    ADD COLUMN status VARCHAR(20) CHECK (status IN ('ANUNCIADO','EM_ANDAMENTO', 'FINALIZADO','CANCELADO','HIATO')),
+    ADD COLUMN capitulos INTEGER CHECK (capitulos >= 0),
+    ADD COLUMN anilist_id BIGINT UNIQUE,
+    ADD COLUMN imagem_url TEXT,
+    ADD COLUMN volumes INTEGER CHECK (volumes >= 0),
+    ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    ADD COLUMN updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();

@@ -1,7 +1,9 @@
 package com.senpaiclub.senpaiclub.model;
 
+import com.senpaiclub.senpaiclub.model.TiposEnum.Status;
 import jakarta.persistence.*;
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -15,6 +17,31 @@ public class Manga
 
     @Column(nullable = false)
     private String titulo;
+
+    @Column(columnDefinition = "TEXT")
+    private String sinopse;
+
+    @Column(name = "ano_lancamento")
+    private Integer anoLancamento;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Status status;
+
+    private Integer capitulos;
+
+    @Column(name = "anilist_id", unique = true)
+    private Long anilistId;
+
+    @Column(name = "imagem_url", columnDefinition = "TEXT")
+    private String imagemUrl;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private OffsetDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private OffsetDateTime updatedAt;
+
 
     // 1. Definimos o relacionamento Muitos para Muitos
     @ManyToMany
@@ -42,6 +69,62 @@ public class Manga
 
     public void setTitulo(String manga) {
         this.titulo = manga;
+    }
+
+    public String getSinopse() {
+        return sinopse;
+    }
+
+    public void setSinopse(String sinopse) {
+        this.sinopse = sinopse;
+    }
+
+    public Integer getAnoLancamento() {
+        return anoLancamento;
+    }
+
+    public void setAnoLancamento(Integer anoLancamento) {
+        this.anoLancamento = anoLancamento;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public Integer getCapitulos() {
+        return capitulos;
+    }
+
+    public void setCapitulos(Integer capitulos) {
+        this.capitulos = capitulos;
+    }
+
+    public Long getAnilistId() {
+        return anilistId;
+    }
+
+    public void setAnilistId(Long anilistId) {
+        this.anilistId = anilistId;
+    }
+
+    public String getImagemUrl() {
+        return imagemUrl;
+    }
+
+    public void setImagemUrl(String imagemUrl) {
+        this.imagemUrl = imagemUrl;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
     }
 
     public void adicionarTema(Tema tema){
