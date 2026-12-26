@@ -1,6 +1,6 @@
 package com.senpaiclub.senpaiclub.repository;
 
-import com.senpaiclub.senpaiclub.model.Manga;
+import com.senpaiclub.senpaiclub.entity.Manga;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

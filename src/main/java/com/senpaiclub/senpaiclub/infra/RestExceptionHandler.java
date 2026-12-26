@@ -1,6 +1,8 @@
 package com.senpaiclub.senpaiclub.infra;
 
+import com.senpaiclub.senpaiclub.exceptions.anime.AnimeJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
+import com.senpaiclub.senpaiclub.exceptions.global.StatusInvalidoException;
 import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
@@ -9,12 +11,12 @@ import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.TypeMismatchException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -52,28 +54,35 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler(AnimeNotFoundException.class)
-    private ResponseEntity<RestErrorMessage> AnimeNotFoundException(AnimeNotFoundException exception) {
+    private ResponseEntity<RestErrorMessage> animeNotFoundException(AnimeNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
         log.warn("Anime não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
+    @ExceptionHandler(AnimeJaCadastradoException.class)
+    private ResponseEntity<RestErrorMessage> AnimeJaCadastradoException(AnimeJaCadastradoException exception){
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
+        log.warn("Anime já cadastrado: {}", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
+    }
+
     @ExceptionHandler(UsuarioNotFoundException.class)
-    private ResponseEntity<RestErrorMessage> UsuarioNotFoundException(UsuarioNotFoundException exception) {
+    private ResponseEntity<RestErrorMessage> usuarioNotFoundException(UsuarioNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
         log.warn("Usuario não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
     @ExceptionHandler(EmailJaCadastradoException.class)
-    private ResponseEntity<RestErrorMessage> EmailJaCadastradoException(EmailJaCadastradoException exception) {
+    private ResponseEntity<RestErrorMessage> emailJaCadastradoException(EmailJaCadastradoException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
         log.warn("Email já cadastrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
     }
 
     @ExceptionHandler(MangaNotFoundException.class)
-    private ResponseEntity<RestErrorMessage> MangaNotFoundException(MangaNotFoundException exception) {
+    private ResponseEntity<RestErrorMessage> mangaNotFoundException(MangaNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
         log.warn("Manga não encontrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
@@ -91,6 +100,26 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
         log.warn("Tema já cadastrado: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
+    }
+
+    @ExceptionHandler(StatusInvalidoException.class)
+    private ResponseEntity<RestErrorMessage> statusInvalidoException(StatusInvalidoException exception){
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
+        log.warn("Valor de status invalido {}", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(threatResponse);
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers,
+            HttpStatusCode status,
+            WebRequest request) {
+        Throwable causa = ex.getMostSpecificCause();
+        if (causa instanceof StatusInvalidoException statusException) {
+            RestErrorMessage resposta = new RestErrorMessage(status.value(), statusException.getMessage());
+            log.warn("Valor de status inválido: {}", statusException.getMessage());
+            return ResponseEntity.status(status).body(resposta);
+        }
+        return super.handleHttpMessageNotReadable(ex, headers, status, request);
     }
 
     @Override

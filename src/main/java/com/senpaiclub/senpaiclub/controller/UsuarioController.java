@@ -1,7 +1,7 @@
 package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
-import com.senpaiclub.senpaiclub.model.Usuario;
+import com.senpaiclub.senpaiclub.entity.Usuario;
 import com.senpaiclub.senpaiclub.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

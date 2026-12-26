@@ -2,7 +2,7 @@ package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
-import com.senpaiclub.senpaiclub.model.Usuario;
+import com.senpaiclub.senpaiclub.entity.Usuario;
 import com.senpaiclub.senpaiclub.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 

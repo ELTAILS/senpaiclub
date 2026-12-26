@@ -3,7 +3,7 @@ package com.senpaiclub.senpaiclub.service;
 import com.senpaiclub.senpaiclub.dto.response.TemaResponse;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
-import com.senpaiclub.senpaiclub.model.Tema;
+import com.senpaiclub.senpaiclub.entity.Tema;
 import com.senpaiclub.senpaiclub.repository.TemaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

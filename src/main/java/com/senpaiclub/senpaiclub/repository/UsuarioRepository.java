@@ -1,6 +1,6 @@
 package com.senpaiclub.senpaiclub.repository;
 
-import com.senpaiclub.senpaiclub.model.Usuario;
+import com.senpaiclub.senpaiclub.entity.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

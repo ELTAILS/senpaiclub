@@ -51,12 +51,12 @@ public class AnimeController
     @PostMapping
     public ResponseEntity<AnimeResponse> criarAnime(@Valid @RequestBody AnimeRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(animeService.criarAnime(request.titulo()));
+                .body(animeService.criarAnime(request));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<AnimeResponse> atualizarAnime(@PathVariable Long id, @Valid @RequestBody AnimeRequest request) {
-        return ResponseEntity.ok(animeService.atualizarAnime(id, request.titulo()));
+        return ResponseEntity.ok(animeService.atualizarAnime(id, request));
     }
 
     @PutMapping("/{animeId}/temas/{temaId}")

@@ -1,6 +1,6 @@
 package com.senpaiclub.senpaiclub.dto.request;
 
-import com.senpaiclub.senpaiclub.model.TiposEnum.Status;
+import com.senpaiclub.senpaiclub.entity.TiposEnum.Status;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Positive;

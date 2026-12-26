@@ -1,6 +1,6 @@
 package com.senpaiclub.senpaiclub.dto.response;
 
-import com.senpaiclub.senpaiclub.model.Manga;
+import com.senpaiclub.senpaiclub.entity.Manga;
 
 import java.util.Comparator;
 import java.util.List;
