@@ -3,6 +3,7 @@ package com.senpaiclub.senpaiclub.infra;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.anime.AnimeNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.global.StatusInvalidoException;
+import com.senpaiclub.senpaiclub.exceptions.manga.MangaJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
@@ -88,6 +89,13 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(threatResponse);
     }
 
+    @ExceptionHandler(MangaJaCadastradoException.class)
+    private ResponseEntity<RestErrorMessage> mangaJaCadastradoException(MangaJaCadastradoException exception){
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), exception.getMessage());
+        log.warn("Manga já cadastrado: {}", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
+    }
+
     @ExceptionHandler(TemaNotFoundException.class)
     private ResponseEntity<RestErrorMessage> temaNotFoundException(TemaNotFoundException exception) {
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.NOT_FOUND.value(), exception.getMessage());
@@ -105,7 +113,7 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(StatusInvalidoException.class)
     private ResponseEntity<RestErrorMessage> statusInvalidoException(StatusInvalidoException exception){
         RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
-        log.warn("Valor de status invalido {}", exception.getMessage());
+        log.warn("Valor de status invalido: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(threatResponse);
     }
 

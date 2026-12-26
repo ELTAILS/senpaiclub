@@ -1,6 +1,7 @@
 package com.senpaiclub.senpaiclub.service;
-
+import com.senpaiclub.senpaiclub.dto.request.MangaRequest;
 import com.senpaiclub.senpaiclub.dto.response.MangaResponse;
+import com.senpaiclub.senpaiclub.exceptions.manga.MangaJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.entity.Manga;
@@ -22,6 +23,23 @@ public class MangaService {
         this.temaRepository = temaRepository;
     }
 
+    private void validarAnilistIdDisponivel(Long anilistId, Long idAtual) {
+        if (anilistId == null) return;
+        boolean existe = (idAtual == null) ? mangaRepository.existsByAnilistId(anilistId)
+                : mangaRepository.existsByAnilistIdAndIdNot(anilistId, idAtual);
+        if (existe) throw new MangaJaCadastradoException();
+    }
+
+    private void aplicarDados(Manga manga, MangaRequest request){
+        manga.setTitulo(request.titulo());
+        manga.setSinopse(request.sinopse());
+        manga.setAnoLancamento(request.anoLancamento());
+        manga.setStatus(request.status());
+        manga.setCapitulos(request.capitulos());
+        manga.setAnilistId(request.anilistId());
+        manga.setImagemUrl(request.imagemUrl());
+    }
+
     private Manga buscarEntidade(Long id) {
         return mangaRepository.findById(id).orElseThrow(MangaNotFoundException::new);
     }
@@ -37,16 +55,18 @@ public class MangaService {
     }
 
     @Transactional
-    public MangaResponse criarManga(String titulo) {
-        Manga manga = mangaRepository.save(new Manga(titulo));
-        return MangaResponse.from(manga);
+    public MangaResponse criarManga(MangaRequest request) {
+        validarAnilistIdDisponivel(request.anilistId(), null);
+        Manga manga = new Manga(request.titulo());
+        aplicarDados(manga, request);
+        return MangaResponse.from(mangaRepository.save(manga));
     }
 
     @Transactional
-    public MangaResponse atualizarManga(Long id, String titulo) {
+    public MangaResponse atualizarManga(Long id, MangaRequest request) {
         Manga manga = buscarEntidade(id);
-
-        manga.setTitulo(titulo);
+        validarAnilistIdDisponivel(request.anilistId(), id);
+        aplicarDados(manga, request);
         return MangaResponse.from(manga);
     }
 

@@ -16,8 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/animes")
-public class AnimeController
-{
+public class AnimeController {
 
     private final AnimeService animeService;
 

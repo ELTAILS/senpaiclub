@@ -16,8 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/mangas")
-public class MangaController
-{
+public class MangaController {
 
     private final MangaService mangaService;
 
@@ -50,13 +49,12 @@ public class MangaController
 
     @PostMapping
     public ResponseEntity<MangaResponse> criarManga(@Valid @RequestBody MangaRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(mangaService.criarManga(request.titulo()));
+        return ResponseEntity.status(HttpStatus.CREATED).body(mangaService.criarManga(request));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<MangaResponse> atualizarManga(@PathVariable Long id, @Valid @RequestBody MangaRequest request) {
-        return ResponseEntity.ok(mangaService.atualizarManga(id,request.titulo()));
+        return ResponseEntity.ok(mangaService.atualizarManga(id,request));
     }
 
     @DeleteMapping("/{id}")

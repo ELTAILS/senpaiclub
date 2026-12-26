@@ -1,19 +1,18 @@
 package com.senpaiclub.senpaiclub.dto.request;
 
 import com.senpaiclub.senpaiclub.entity.TiposEnum.Status;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.*;
 
 public record MangaRequest(
         @NotBlank(message = "O título não pode estar vazio!")
-        @Size(min = 3, message = "O título deve ter pelo menos 3 caracteres")
+        @Size(max = 255, message = "O título deve ter no máximo 255 caracteres")
         String titulo,
 
+        @Size(max = 5000, message = "A sinopse deve ter no máximo 5000 caracteres")
         String sinopse,
 
-        @Positive(message = "O ano de lançamento deve ser positivo")
+        @Min(value = 1900, message = "O ano de lançamento deve ser igual ou superior a 1900")
+        @Max(value = 2100, message = "O ano de lançamento deve ser igual ou inferior a 2100")
         Integer anoLancamento,
 
         Status status,
@@ -24,6 +23,7 @@ public record MangaRequest(
         @Positive(message = "O ID do AniList deve ser positivo")
         Long anilistId,
 
+        @Size(max = 2000, message = "A URL da imagem deve ter no máximo 2000 caracteres")
         String imagemUrl,
 
         @PositiveOrZero(message = "A quantidade de volumes não pode ser negativa")
