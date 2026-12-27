@@ -7,7 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public record MangaResponse(Long id, String titulo, String sinopse, Integer anoLancamento, Status status,
-                            Integer capitulos, Long anilistId, String imagemUrl, Integer volume, List<TemaResponse> temas) {
+                            Integer capitulos, Long anilistId, String imagemUrl, Integer volumes, List<TemaResponse> temas) {
     public static MangaResponse from(Manga manga) {
         List<TemaResponse> temas = manga.getTemas().stream()
                 .map(TemaResponse::from)
