@@ -38,6 +38,7 @@ public class MangaService {
         manga.setCapitulos(request.capitulos());
         manga.setAnilistId(request.anilistId());
         manga.setImagemUrl(request.imagemUrl());
+        manga.setVolumes(request.volumes());
     }
 
     private Manga buscarEntidade(Long id) {

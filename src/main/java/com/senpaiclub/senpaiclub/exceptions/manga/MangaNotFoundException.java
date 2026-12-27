@@ -4,7 +4,7 @@ public class MangaNotFoundException extends RuntimeException
 {
     public MangaNotFoundException()
     {
-         super("Manga Não encontrado");
+         super("Mangá Não encontrado");
     }
 
     public MangaNotFoundException(String message) {

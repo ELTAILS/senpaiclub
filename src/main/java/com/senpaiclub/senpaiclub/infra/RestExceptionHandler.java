@@ -25,11 +25,10 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.validation.FieldError;
-import java.util.Map;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.TreeMap;
-import java.util.Collections;
+import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.ValueInstantiationException;
+
+import java.util.*;
 
 @RestControllerAdvice
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
@@ -118,16 +117,36 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @Override
-    protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers,
-            HttpStatusCode status,
-            WebRequest request) {
-        Throwable causa = ex.getMostSpecificCause();
-        if (causa instanceof StatusInvalidoException statusException) {
-            RestErrorMessage resposta = new RestErrorMessage(status.value(), statusException.getMessage());
-            log.warn("Valor de status inválido: {}", statusException.getMessage());
-            return ResponseEntity.status(status).body(resposta);
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(
+            HttpMessageNotReadableException ex, HttpHeaders headers,
+            HttpStatusCode status, WebRequest request) {
+
+        String mensagem = "Corpo da requisição inválido";
+        String campo = "desconhecido";
+        Class<?> tipo = null;
+
+        Throwable causa = ex.getCause();
+
+        if (causa instanceof InvalidFormatException erro) {
+            tipo = erro.getTargetType();
+            var caminho = erro.getPath();
+            if (!caminho.isEmpty()) {
+                campo = caminho.get(caminho.size() - 1).getPropertyName();
+            }
+        } else if (causa instanceof ValueInstantiationException erro) {
+            tipo = erro.getType().getRawClass();
+            var caminho = erro.getPath();
+            if (!caminho.isEmpty()) {
+                campo = caminho.get(caminho.size() - 1).getPropertyName();
+            }
         }
-        return super.handleHttpMessageNotReadable(ex, headers, status, request);
+        if (tipo != null && tipo.isEnum()) {
+            mensagem = "Valor inválido para o campo " + campo + ". Valores aceitos: " + Arrays.toString(tipo.getEnumConstants());
+        }
+
+        log.warn("Classe da causa: {}", causa == null ? "null" : causa.getClass().getName());
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new RestErrorMessage(HttpStatus.BAD_REQUEST.value(), mensagem));
     }
 
     @Override

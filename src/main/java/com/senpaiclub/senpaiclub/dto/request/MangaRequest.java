@@ -24,6 +24,7 @@ public record MangaRequest(
         Long anilistId,
 
         @Size(max = 2000, message = "A URL da imagem deve ter no máximo 2000 caracteres")
+        @Pattern(regexp = "^https://.+", message = "A URL da imagem deve começar com https://")
         String imagemUrl,
 
         @PositiveOrZero(message = "A quantidade de volumes não pode ser negativa")
