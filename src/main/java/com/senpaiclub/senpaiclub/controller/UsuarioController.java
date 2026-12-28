@@ -1,7 +1,7 @@
 package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
-import com.senpaiclub.senpaiclub.entity.Usuario;
+import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
 import com.senpaiclub.senpaiclub.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -21,36 +21,20 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UsuarioRequest>> listarUsuarios() {
-        List<UsuarioRequest> resposta = usuarioService.listarUsuarios()
-                .stream()
-                .map(usuario -> new UsuarioRequest(
-                        usuario.getId(),
-                        usuario.getNome(),
-                        usuario.getEmail()
-                ))
-                .toList();
-
-        return ResponseEntity.ok(resposta);
+    public ResponseEntity<List<UsuarioResponse>> listarUsuarios() {
+        return ResponseEntity.ok(usuarioService.listarUsuarios());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioRequest> buscarUsuario(@PathVariable Long id) {
-        Usuario usuario = usuarioService.buscarPorId(id);
-
-        UsuarioRequest resposta = new UsuarioRequest(
-                usuario.getId(),
-                usuario.getNome(),
-                usuario.getEmail()
-        );
-
-        return ResponseEntity.ok(resposta);
+    public ResponseEntity<UsuarioResponse> buscarUsuario(@PathVariable Long id) {
+        return ResponseEntity.ok(usuarioService.buscarPorId(id));
     }
 
-    @PostMapping()
-    public ResponseEntity<Usuario> criarNovoUsuario(@Valid @RequestBody UsuarioRequest user)
+    @PostMapping
+    public ResponseEntity<String> criarNovoUsuario(@Valid @RequestBody UsuarioRequest user)
     {
-        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.criarUsuario(user.nome(), user.email()));
+        usuarioService.criarUsuario(user.nome(), user.email());
+        return ResponseEntity.status(HttpStatus.CREATED).body("Usuário criado com sucesso!");
     }
 
 }
