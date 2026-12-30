@@ -1,5 +1,6 @@
 package com.senpaiclub.senpaiclub.service;
 
+import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
 import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
@@ -19,8 +20,14 @@ public class UsuarioService {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public Usuario buscarEntidade(Long id){
+    private Usuario buscarEntidade(Long id){
         return usuarioRepository.findById(id).orElseThrow(UsuarioNotFoundException::new);
+    }
+
+    private void aplicaDados(Usuario usuario, UsuarioRequest request){
+        usuario.setNome(request.nome());
+        usuario.setEmail(request.email());
+        usuario.setPassword(request.password());
     }
 
     @Transactional(readOnly = true)
@@ -33,11 +40,26 @@ public class UsuarioService {
         return UsuarioResponse.from(buscarEntidade(id));
     }
 
-    @Transactional()
-    public UsuarioResponse criarUsuario(String nome, String email) {
-        String emailNormalizado = email.trim().toLowerCase(Locale.ROOT);
+    @Transactional
+    public UsuarioResponse criarUsuario(UsuarioRequest request) {
+        String emailNormalizado = request.email().trim().toLowerCase(Locale.ROOT);
         if(usuarioRepository.existsByEmail(emailNormalizado)) throw new EmailJaCadastradoException();
-        return UsuarioResponse.from(usuarioRepository.save(new Usuario(nome, email)));
+        Usuario usuario = new Usuario();
+        aplicaDados(usuario, request);
+        return UsuarioResponse.from(usuario);
+    }
+
+    @Transactional
+    public UsuarioResponse atualizarUsuario(Long id, UsuarioRequest request){
+        Usuario usuario = buscarEntidade(id);
+        aplicaDados(usuario, request);
+        return UsuarioResponse.from(usuario);
+    }
+
+    @Transactional
+    public void DeletarUsuario(Long id){
+        Usuario usuario = buscarEntidade(id);
+        usuarioRepository.delete(usuario);
     }
 
 }

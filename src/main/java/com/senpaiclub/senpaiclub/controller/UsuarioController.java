@@ -31,10 +31,21 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public ResponseEntity<String> criarNovoUsuario(@Valid @RequestBody UsuarioRequest user)
-    {
-        usuarioService.criarUsuario(user.nome(), user.email());
+    public ResponseEntity<String> criarNovoUsuario(@Valid @RequestBody UsuarioRequest request) {
+        usuarioService.criarUsuario(request);
         return ResponseEntity.status(HttpStatus.CREATED).body("Usuário criado com sucesso!");
+    }
+
+    @PutMapping
+    public ResponseEntity<String> editarUsuario(@Valid @RequestBody Long id, UsuarioRequest request){
+        usuarioService.atualizarUsuario(id, request);
+        return ResponseEntity.ok().body("Perfil de usuario Atualizado com sucesso!");
+    }
+
+    @DeleteMapping
+    public ResponseEntity<Void> deletarUsuario(Long id){
+        usuarioService.buscarPorId(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
