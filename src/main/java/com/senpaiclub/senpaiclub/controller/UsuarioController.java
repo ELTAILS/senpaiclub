@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/usuarios")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -36,15 +36,15 @@ public class UsuarioController {
         return ResponseEntity.status(HttpStatus.CREATED).body("Usuário criado com sucesso!");
     }
 
-    @PutMapping
+    @PutMapping("/{id}")
     public ResponseEntity<String> editarUsuario(@Valid @RequestBody Long id, UsuarioRequest request){
         usuarioService.atualizarUsuario(id, request);
         return ResponseEntity.ok().body("Perfil de usuario Atualizado com sucesso!");
     }
 
-    @DeleteMapping
-    public ResponseEntity<Void> deletarUsuario(Long id){
-        usuarioService.buscarPorId(id);
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarUsuario(@PathVariable Long id){
+        usuarioService.DeletarUsuario(id);
         return ResponseEntity.noContent().build();
     }
 

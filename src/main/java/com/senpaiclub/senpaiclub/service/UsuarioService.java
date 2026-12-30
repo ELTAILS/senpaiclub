@@ -2,10 +2,13 @@ package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
 import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
+import com.senpaiclub.senpaiclub.entity.TiposEnum.TipoUsuario;
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import com.senpaiclub.senpaiclub.entity.Usuario;
 import com.senpaiclub.senpaiclub.repository.UsuarioRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,9 +18,11 @@ import java.util.Locale;
 @Service
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     private Usuario buscarEntidade(Long id){
@@ -27,7 +32,8 @@ public class UsuarioService {
     private void aplicaDados(Usuario usuario, UsuarioRequest request){
         usuario.setNome(request.nome());
         usuario.setEmail(request.email());
-        usuario.setPassword(request.password());
+        //Faz a criptografia da senha do usuario
+        usuario.setPassword(passwordEncoder.encode(request.password()));;
     }
 
     @Transactional(readOnly = true)
@@ -44,9 +50,13 @@ public class UsuarioService {
     public UsuarioResponse criarUsuario(UsuarioRequest request) {
         String emailNormalizado = request.email().trim().toLowerCase(Locale.ROOT);
         if(usuarioRepository.existsByEmail(emailNormalizado)) throw new EmailJaCadastradoException();
+
         Usuario usuario = new Usuario();
         aplicaDados(usuario, request);
-        return UsuarioResponse.from(usuario);
+        usuario.setEmail(emailNormalizado);
+        usuario.setTipoUsuario(TipoUsuario.USER);
+        Usuario usuarioSalvo = usuarioRepository.save(usuario);
+        return UsuarioResponse.from(usuarioSalvo);
     }
 
     @Transactional
