@@ -8,6 +8,7 @@ import com.senpaiclub.senpaiclub.exceptions.manga.MangaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaJaCadastradoException;
 import com.senpaiclub.senpaiclub.exceptions.tema.TemaNotFoundException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
+import com.senpaiclub.senpaiclub.exceptions.usuario.SenhaTamanhoInvalidoException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -119,9 +120,16 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<Object> handleBadCredentials(BadCredentialsException exception) {
-        RestErrorMessage erro = new RestErrorMessage(HttpStatus.UNAUTHORIZED.value(), "E-mail ou senha inválidos");
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.UNAUTHORIZED.value(), "E-mail ou senha inválidos");
         log.warn("Dados invalidos!: {}", exception.getMessage());
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(erro);
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(threatResponse);
+    }
+
+    @ExceptionHandler(SenhaTamanhoInvalidoException.class)
+    private ResponseEntity<RestErrorMessage> senhaTamanhoInvalidoException(SenhaTamanhoInvalidoException exception){
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
+        log.warn("Senha muito longa: {}", exception.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(threatResponse);
     }
 
     @Override

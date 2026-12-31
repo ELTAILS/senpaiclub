@@ -5,6 +5,7 @@ import com.senpaiclub.senpaiclub.dto.request.UsuarioUpdateRequest;
 import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
 import com.senpaiclub.senpaiclub.entity.TiposEnum.TipoUsuario;
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
+import com.senpaiclub.senpaiclub.exceptions.usuario.SenhaTamanhoInvalidoException;
 import com.senpaiclub.senpaiclub.exceptions.usuario.UsuarioNotFoundException;
 import com.senpaiclub.senpaiclub.entity.Usuario;
 import com.senpaiclub.senpaiclub.repository.UsuarioRepository;
@@ -13,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
 
@@ -28,6 +30,11 @@ public class UsuarioService {
 
     private Usuario buscarEntidade(Long id){
         return usuarioRepository.findById(id).orElseThrow(UsuarioNotFoundException::new);
+    }
+
+    private void validarTamanhoSenha(String password) {
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72)
+            throw new SenhaTamanhoInvalidoException();
     }
 
     @Transactional(readOnly = true)
@@ -49,6 +56,7 @@ public class UsuarioService {
         Usuario usuario = new Usuario();
         usuario.setNome(request.nome());
         usuario.setEmail(emailNormalizado);
+        validarTamanhoSenha(request.password());
         usuario.setPassword(passwordEncoder.encode(request.password()));
         usuario.setTipoUsuario(TipoUsuario.USER);
         Usuario usuarioSalvo = usuarioRepository.save(usuario);
@@ -64,6 +72,7 @@ public class UsuarioService {
         usuario.setNome(request.nome());
         usuario.setEmail(emailNormalizado);
         if (request.password() != null && !request.password().isBlank()) {
+            validarTamanhoSenha(request.password());
             usuario.setPassword(passwordEncoder.encode(request.password()));
         }
 
