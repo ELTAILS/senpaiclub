@@ -1,6 +1,7 @@
 package com.senpaiclub.senpaiclub.controller;
 
 import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
+import com.senpaiclub.senpaiclub.dto.request.UsuarioUpdateRequest;
 import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
 import com.senpaiclub.senpaiclub.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -37,7 +38,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> editarUsuario(@PathVariable Long id, @Valid @RequestBody UsuarioRequest request){
+    public ResponseEntity<String> editarUsuario(@PathVariable Long id, @Valid @RequestBody UsuarioUpdateRequest request){
         usuarioService.atualizarUsuario(id, request);
         return ResponseEntity.ok().body("Perfil de usuario Atualizado com sucesso!");
     }

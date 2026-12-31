@@ -5,8 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record UsuarioRequest(
-        Long id,
-
         @NotBlank(message = "O nome é obrigatório!")
         String nome,
 
@@ -16,6 +14,7 @@ public record UsuarioRequest(
 
         @NotBlank(message = "A senha é obrigatória!")
         @Size(min = 8, message = "Deve ter no mínimo 8 caracteres!")
+        @Size(max = 72, message = "Deve ser no maximo 72 caracteres!")
         String password
 ) {
 }

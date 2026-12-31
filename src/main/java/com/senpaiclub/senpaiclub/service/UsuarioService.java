@@ -1,6 +1,7 @@
 package com.senpaiclub.senpaiclub.service;
 
 import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
+import com.senpaiclub.senpaiclub.dto.request.UsuarioUpdateRequest;
 import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
 import com.senpaiclub.senpaiclub.entity.TiposEnum.TipoUsuario;
 import com.senpaiclub.senpaiclub.exceptions.usuario.EmailJaCadastradoException;
@@ -29,13 +30,6 @@ public class UsuarioService {
         return usuarioRepository.findById(id).orElseThrow(UsuarioNotFoundException::new);
     }
 
-    private void aplicaDados(Usuario usuario, UsuarioRequest request){
-        usuario.setNome(request.nome());
-        usuario.setEmail(request.email());
-        //Faz a criptografia da senha do usuario
-        usuario.setPassword(passwordEncoder.encode(request.password()));;
-    }
-
     @Transactional(readOnly = true)
     public List<UsuarioResponse> listarUsuarios() {
         return usuarioRepository.findAll().stream().map(UsuarioResponse::from).toList();
@@ -48,21 +42,31 @@ public class UsuarioService {
 
     @Transactional
     public UsuarioResponse criarUsuario(UsuarioRequest request) {
-        String emailNormalizado = request.email().trim().toLowerCase(Locale.ROOT);
-        if(usuarioRepository.existsByEmail(emailNormalizado)) throw new EmailJaCadastradoException();
 
+        String emailNormalizado = request.email().trim().toLowerCase(Locale.ROOT);
+
+        if (usuarioRepository.existsByEmail(emailNormalizado)) throw new EmailJaCadastradoException();
         Usuario usuario = new Usuario();
-        aplicaDados(usuario, request);
+        usuario.setNome(request.nome());
         usuario.setEmail(emailNormalizado);
+        usuario.setPassword(passwordEncoder.encode(request.password()));
         usuario.setTipoUsuario(TipoUsuario.USER);
         Usuario usuarioSalvo = usuarioRepository.save(usuario);
         return UsuarioResponse.from(usuarioSalvo);
     }
 
     @Transactional
-    public UsuarioResponse atualizarUsuario(Long id, UsuarioRequest request){
+    public UsuarioResponse atualizarUsuario(Long id, UsuarioUpdateRequest request) {
         Usuario usuario = buscarEntidade(id);
-        aplicaDados(usuario, request);
+        String emailNormalizado = request.email().trim().toLowerCase(Locale.ROOT);
+
+        if (usuarioRepository.existsByEmailAndIdNot(emailNormalizado, id)) throw new EmailJaCadastradoException();
+        usuario.setNome(request.nome());
+        usuario.setEmail(emailNormalizado);
+        if (request.password() != null && !request.password().isBlank()) {
+            usuario.setPassword(passwordEncoder.encode(request.password()));
+        }
+
         return UsuarioResponse.from(usuario);
     }
 
