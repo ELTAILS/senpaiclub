@@ -37,7 +37,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> editarUsuario(@Valid @RequestBody Long id, UsuarioRequest request){
+    public ResponseEntity<String> editarUsuario(@PathVariable Long id, @Valid @RequestBody UsuarioRequest request){
         usuarioService.atualizarUsuario(id, request);
         return ResponseEntity.ok().body("Perfil de usuario Atualizado com sucesso!");
     }
