@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.infra.Segurity;
+package com.senpaiclub.senpaiclub.infra.Security;
 
 import com.senpaiclub.senpaiclub.infra.RestErrorMessage;
 import jakarta.servlet.http.HttpServletRequest;

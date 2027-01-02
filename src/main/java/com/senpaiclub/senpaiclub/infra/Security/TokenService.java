@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.infra.Segurity;
+package com.senpaiclub.senpaiclub.infra.Security;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;

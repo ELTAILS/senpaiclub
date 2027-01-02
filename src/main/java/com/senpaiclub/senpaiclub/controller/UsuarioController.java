@@ -3,10 +3,12 @@ package com.senpaiclub.senpaiclub.controller;
 import com.senpaiclub.senpaiclub.dto.request.UsuarioRequest;
 import com.senpaiclub.senpaiclub.dto.request.UsuarioUpdateRequest;
 import com.senpaiclub.senpaiclub.dto.response.UsuarioResponse;
+import com.senpaiclub.senpaiclub.entity.Usuario;
 import com.senpaiclub.senpaiclub.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -49,6 +51,17 @@ public class UsuarioController {
         return ResponseEntity.noContent().build();
     }
 
+    /*aqui fica aonde o usuario se controla e atualiza o de cima é para o admin*/
+    @GetMapping("/me")
+    public ResponseEntity<UsuarioResponse> meuPerfil(@AuthenticationPrincipal Usuario usuario){
+        return ResponseEntity.ok(usuarioService.buscarPorId(usuario.getId()));
+    }
 
+    @PutMapping("/me")
+    public ResponseEntity<String> editarMeuPerfil(@AuthenticationPrincipal Usuario usuario, @Valid @RequestBody
+    UsuarioUpdateRequest request){
+        usuarioService.atualizarUsuario(usuario.getId(),request);
+        return ResponseEntity.ok().body("Seu perfil foi atualizado com sucesso");
+    }
 
 }

@@ -1,4 +1,4 @@
-package com.senpaiclub.senpaiclub.infra.Segurity;
+package com.senpaiclub.senpaiclub.infra.Security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,10 +18,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfigurations {
     private final SecurityFilter securityFilter;
     private final SecurityEntryPoint entryPoint;
+    private final SecurityDeniedHandler deniedHandler;
 
-    public SecurityConfigurations(SecurityFilter securityFilter,SecurityEntryPoint entryPoint) {
+    public SecurityConfigurations(SecurityFilter securityFilter,SecurityEntryPoint entryPoint,
+                                  SecurityDeniedHandler deniedHandler) {
         this.securityFilter = securityFilter;
         this.entryPoint = entryPoint;
+        this.deniedHandler = deniedHandler;
     }
 
     @Bean
@@ -56,6 +59,9 @@ public class SecurityConfigurations {
                         .requestMatchers(HttpMethod.POST, "/temas").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/temas/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/temas/**").hasRole("ADMIN")
+                        //ME
+                        .requestMatchers(HttpMethod.GET, "/usuarios/me").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/usuarios/me").authenticated()
                         //CRUD USUARIOS
                         .requestMatchers(HttpMethod.GET,"/usuarios").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET,"/usuarios/**").hasRole("ADMIN")
@@ -65,7 +71,8 @@ public class SecurityConfigurations {
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
-                .exceptionHandling(ex -> ex.authenticationEntryPoint(entryPoint))
+                .exceptionHandling(ex -> ex.authenticationEntryPoint(entryPoint)
+                        .accessDeniedHandler(deniedHandler))
                 .build();
 
     }
