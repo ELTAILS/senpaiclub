@@ -187,8 +187,8 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     private ResponseEntity<RestErrorMessage> dataIntegrityViolationException(DataIntegrityViolationException exception){
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), "Não foi possível " +
-                "Conflito de dados: já existe um registro com esses valores ou ele possui vínculos ativos.");
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.CONFLICT.value(), "Conflito de dados:" +
+                " já existe um registro com esses valores ou ele possui vínculos ativos.");
         log.warn("Violação de integridade de dados: {}", exception.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(threatResponse);
     }
