@@ -17,9 +17,11 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfigurations {
     private final SecurityFilter securityFilter;
+    private final SecurityEntryPoint entryPoint;
 
-    public SecurityConfigurations(SecurityFilter securityFilter) {
+    public SecurityConfigurations(SecurityFilter securityFilter,SecurityEntryPoint entryPoint) {
         this.securityFilter = securityFilter;
+        this.entryPoint = entryPoint;
     }
 
     @Bean
@@ -63,6 +65,7 @@ public class SecurityConfigurations {
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(ex -> ex.authenticationEntryPoint(entryPoint))
                 .build();
 
     }

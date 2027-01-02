@@ -29,7 +29,7 @@ public class SecurityEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
 
-        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.UNAUTHORIZED.value(), authException.getMessage());
+        RestErrorMessage threatResponse = new RestErrorMessage(HttpStatus.UNAUTHORIZED.value(), "Pode não mano");
 
         objectMapper.writeValue(response.getWriter(), threatResponse);
     }
